@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>AI Text Summarizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body>
+
+    <!-- ── Navbar ────────────────────────────────────────── -->
+    <nav class="navbar">
+        <a class="navbar-brand" href="#">
+            📝 <span>AI</span> Summarizer
+        </a>
+        <span class="navbar-badge">Built by Viraj</span>
+    </nav>
+
+    <!-- ── Main Container ────────────────────────────────── -->
+    <div class="main-container">
+
+        <!-- ── Hero Section ──────────────────────────────── -->
+        <div class="hero">
+            <h1>Summarize Anything Instantly</h1>
+            <p>Paste any article, blog post, or URL and get a clean AI-powered summary in seconds</p>
+        </div>
+
+        <!-- ── Two Panel Layout ──────────────────────────── -->
+        <div class="panels">
+
+            <!-- ── LEFT PANEL — Input ──────────────────── -->
+            <div class="card">
+                <div class="card-title">
+                    📥 Input
+                </div>
+
+                <!-- Tab Buttons -->
+                <div class="input-tabs">
+                    <button class="tab-btn active" id="text-tab">
+                        📄 Paste Text
+                    </button>
+                    <button class="tab-btn" id="url-tab">
+                        🔗 From URL
+                    </button>
+                </div>
+
+                <!-- Text Input Area -->
+                <div id="text-input-area">
+                    <textarea
+                        id="text-input"
+                        placeholder="Paste your article or long text here...&#10;&#10;Tip: Press Ctrl+Enter to summarize quickly!">
+                    </textarea>
+                    <div class="char-count" id="char-count">
+                        0 words · 0 characters
+                    </div>
+                </div>
+
+                <!-- URL Input Area -->
+                <div id="url-input-area" style="display:none;">
+                    <div class="url-input-wrapper">
+                        <input
+                            type="url"
+                            class="url-input"
+                            id="url-input"
+                            placeholder="https://example.com/article..."
+                        />
+                    </div>
+                    <div class="char-count">
+                        Paste any article or blog post URL above
+                    </div>
+                </div>
+
+                <!-- Summary Length Selector -->
+                <div class="length-selector">
+                    <label>Summary Length</label>
+                    <div class="length-options">
+                        <button class="length-btn" data-length="short">
+                            ⚡ Short
+                        </button>
+                        <button class="length-btn active" data-length="medium">
+                            📄 Medium
+                        </button>
+                        <button class="length-btn" data-length="detailed">
+                            📚 Detailed
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Summarize Button -->
+                <button class="btn-summarize" id="summarize-btn">
+                    <span>✨</span> Summarize
+                </button>
+
+                <!-- Error Box -->
+                <div class="error-box" id="error-box">
+                    <span>⚠️</span>
+                    <span id="error-msg"></span>
+                </div>
+
+            </div>
+            <!-- ── END LEFT PANEL ───────────────────────── -->
+
+
+            <!-- ── RIGHT PANEL — Output ─────────────────── -->
+            <div class="card">
+                <div class="output-header">
+                    <div class="card-title">
+                        📤 Summary
+                    </div>
+                    <span class="compression-badge" id="compression-badge"></span>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-value" id="stat-original-words">—</span>
+                        <span class="stat-label">Original Words</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="stat-summary-words">—</span>
+                        <span class="stat-label">Summary Words</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="stat-compression">—</span>
+                        <span class="stat-label">Compression</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="stat-original-time">—</span>
+                        <span class="stat-label">Original Read</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="stat-summary-time">—</span>
+                        <span class="stat-label">Summary Read</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="stat-time-saved">—</span>
+                        <span class="stat-label">Time Saved</span>
+                    </div>
+                </div>
+
+                <!-- Article Title (URL mode only) -->
+                <div class="article-title" id="article-title"></div>
+
+                <!-- Loading Spinner -->
+                <div class="loading-overlay" id="loading-overlay">
+                    <div class="spinner"></div>
+                    <div class="loading-text">
+                        🤖 AI is reading and summarizing...<br/>
+                        <small>This may take 15-30 seconds</small>
+                    </div>
+                </div>
+
+                <!-- Summary Output -->
+                <div class="summary-box">
+                    <div class="summary-placeholder" id="summary-placeholder">
+                        <span class="icon">🤖</span>
+                        Your summary will appear here.<br/>
+                        <small>Paste text or a URL and hit Summarize!</small>
+                    </div>
+                    <div id="summary-content" style="display:none;"></div>
+                </div>
+
+                <!-- Copy Button -->
+                <button class="btn-copy" id="copy-btn" style="display:none;">
+                    <span>📋</span> Copy Summary
+                </button>
+
+            </div>
+            <!-- ── END RIGHT PANEL ──────────────────────── -->
+
+        </div>
+        <!-- ── END PANELS ────────────────────────────────── -->
+
+    </div>
+    <!-- ── END MAIN CONTAINER ────────────────────────────── -->
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
